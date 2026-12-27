@@ -1,0 +1,41 @@
+=== SWYNEX Sensor Monitor Firmware Simulation Log (Task 02) ===
+SAMPLE-0001 | voltage     |  42.0    V (thr  60.0) |   INIT -> NORMAL [CHG] | margin= -18.0
+SAMPLE-0002 | current     |  14.0    A (thr  57.0) |   INIT -> NORMAL [CHG] | margin= -43.0
+SAMPLE-0003 | temperature |  71.0 degC (thr  56.0) |   INIT -> ALERT  [CHG] | margin= +15.0
+SAMPLE-0004 | voltage     |  87.0    V (thr  48.0) | NORMAL -> ALERT  [CHG] | margin= +39.0
+SAMPLE-0005 | temperature |  17.0 degC (thr  48.0) |  ALERT -> NORMAL [CHG] | margin= -31.0
+SAMPLE-0006 | temperature |  25.0 degC (thr  57.0) | NORMAL -> NORMAL       | margin= -32.0
+SAMPLE-0007 | temperature |  82.0 degC (thr  59.0) | NORMAL -> ALERT  [CHG] | margin= +23.0
+SAMPLE-0008 | current     |  59.0    A (thr  42.0) | NORMAL -> ALERT  [CHG] | margin= +17.0
+SAMPLE-0009 | voltage     |  73.0    V (thr  50.0) |  ALERT -> ALERT        | margin= +23.0
+SAMPLE-0010 | current     |  22.0    A (thr  40.0) |  ALERT -> NORMAL [CHG] | margin= -18.0
+SAMPLE-0011 | voltage     |  36.0    V (thr  51.0) |  ALERT -> NORMAL [CHG] | margin= -15.0
+SAMPLE-0012 | voltage     |  74.0    V (thr  57.0) | NORMAL -> ALERT  [CHG] | margin= +17.0
+SAMPLE-0013 | current     |   9.0    A (thr  57.0) | NORMAL -> NORMAL       | margin= -48.0
+SAMPLE-0014 | voltage     |  56.0    V (thr  51.0) |  ALERT -> ALERT        | margin=  +5.0
+SAMPLE-0015 | temperature |  73.0 degC (thr  40.0) |  ALERT -> ALERT        | margin= +33.0
+SAMPLE-0016 | voltage     |  19.0    V (thr  54.0) |  ALERT -> NORMAL [CHG] | margin= -35.0
+SAMPLE-0017 | temperature |   6.0 degC (thr  41.0) |  ALERT -> NORMAL [CHG] | margin= -35.0
+SAMPLE-0018 | current     |  72.0    A (thr  51.0) | NORMAL -> ALERT  [CHG] | margin= +21.0
+SAMPLE-0019 | temperature |  54.0 degC (thr  53.0) | NORMAL -> ALERT  [CHG] | margin=  +1.0
+SAMPLE-0020 | voltage     |  26.0    V (thr  52.0) | NORMAL -> NORMAL       | margin= -26.0
+SAMPLE-0021 | temperature |  92.0 degC (thr  52.0) |  ALERT -> ALERT        | margin= +40.0
+SAMPLE-0022 | current     |  35.0    A (thr  50.0) |  ALERT -> NORMAL [CHG] | margin= -15.0
+SAMPLE-0023 | current     |  52.0    A (thr  41.0) | NORMAL -> ALERT  [CHG] | margin= +11.0
+SAMPLE-0024 | temperature |  85.0 degC (thr  52.0) |  ALERT -> ALERT        | margin= +33.0
+
+--- Per-Channel Firmware State Summary ---
+  voltage     (V   ) | samples= 8 | normal= 4 | alert= 4 | transitions= 5 | range=[19.0, 87.0] | final=NORMAL
+  current     (A   ) | samples= 7 | normal= 4 | alert= 3 | transitions= 6 | range=[9.0, 72.0] | final=ALERT
+  temperature (degC) | samples= 9 | normal= 3 | alert= 6 | transitions= 5 | range=[6.0, 92.0] | final=ALERT
+
+--- Validation Suite (T01-T07) ---
+[PASS] T01 - Normal input: Processed 24/24 valid; normal=11, alert=13, fault=0.
+[PASS] T02 - Missing or empty input: err=SENSOR_ERR_MISSING_FIELD, state=FAULT (not silently defaulted to 0).
+[PASS] T03 - Constraint violation: err=SENSOR_ERR_VALUE_OUT_OF_RANGE, state=FAULT.
+[PASS] T04 - Boundary value==threshold: err=SENSOR_OK, state=NORMAL, margin=0.0.
+[PASS] T05 - State recovery: sequence=INIT->NORMAL->ALERT->NORMAL, transitions=3.
+[PASS] T06 - Unknown sensor: err=SENSOR_ERR_UNKNOWN_SENSOR, state=FAULT.
+[PASS] T07 - Invalid timestamp: err=SENSOR_ERR_INVALID_TIMESTAMP, state=FAULT.
+
+TOTAL CASES PASSED: 7/7

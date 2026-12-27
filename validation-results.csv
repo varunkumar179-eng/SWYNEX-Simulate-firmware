@@ -1,0 +1,8 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"All 24 practice-data.csv records simulated cleanly with 0 faults (11 NORMAL, 13 ALERT).","Processed 24/24 valid; normal=11, alert=13, fault=0.",PASS,firmware_output.csv & simulation_log.txt
+T02,Missing or empty input,"Transition to FAULT with SENSOR_ERR_MISSING_FIELD when value is missing.","err=SENSOR_ERR_MISSING_FIELD, state=FAULT (not silently defaulted to 0).",PASS,simulation_log.txt (SYNTH-0001)
+T03,Constraint violation,"Reject negative current (-5.0 A) into FAULT with SENSOR_ERR_VALUE_OUT_OF_RANGE.","err=SENSOR_ERR_VALUE_OUT_OF_RANGE, state=FAULT.",PASS,simulation_log.txt (SYNTH-0002)
+T04,Boundary value == threshold (extra),"Stay in NORMAL with margin=0.0 when value equals threshold.","err=SENSOR_OK, state=NORMAL, margin=0.0.",PASS,simulation_log.txt (SYNTH-0003)
+T05,State recovery NORMAL->ALERT->NORMAL (extra),"INIT->NORMAL->ALERT->NORMAL with transition_count=3.","sequence=INIT->NORMAL->ALERT->NORMAL, transitions=3.",PASS,simulation_log.txt (SYNTH-0004..0006)
+T06,Unknown sensor channel (extra),"Reject unsupported sensor into FAULT with SENSOR_ERR_UNKNOWN_SENSOR.","err=SENSOR_ERR_UNKNOWN_SENSOR, state=FAULT.",PASS,simulation_log.txt (SYNTH-0007)
+T07,Invalid timestamp format (extra),"Reject non-ISO-8601 UTC timestamp into FAULT with SENSOR_ERR_INVALID_TIMESTAMP.","err=SENSOR_ERR_INVALID_TIMESTAMP, state=FAULT.",PASS,simulation_log.txt (SYNTH-0008)

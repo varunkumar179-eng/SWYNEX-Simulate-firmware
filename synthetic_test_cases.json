@@ -1,0 +1,15 @@
+{
+  "metadata": {
+    "label": "SYNTHETIC_TEST_CASES",
+    "description": "Clearly labeled synthetic test payloads mirroring the embedded self-tests in firmware_simulator.c (T02-T07). Not real hardware or client data.",
+    "created_for": "SWYNEX Embedded Systems Internship - Curriculum V2 / Task 02"
+  },
+  "cases": [
+    {"test_id": "T02", "sample_id": "SYNTH-0001", "sensor": "voltage", "value": null, "threshold": 60, "status": "open", "expected": "FAULT / SENSOR_ERR_MISSING_FIELD"},
+    {"test_id": "T03", "sample_id": "SYNTH-0002", "sensor": "current", "value": -5, "threshold": 50, "status": "open", "expected": "FAULT / SENSOR_ERR_VALUE_OUT_OF_RANGE"},
+    {"test_id": "T04", "sample_id": "SYNTH-0003", "sensor": "temperature", "value": 50, "threshold": 50, "status": "pending", "expected": "NORMAL / margin=0.0"},
+    {"test_id": "T05", "sample_id": "SYNTH-0004..0006", "sensor": "voltage", "values": [40, 65, 45], "threshold": 50, "status": "open", "expected": "INIT->NORMAL->ALERT->NORMAL (3 transitions)"},
+    {"test_id": "T06", "sample_id": "SYNTH-0007", "sensor": "pressure", "value": 30, "threshold": 50, "status": "open", "expected": "FAULT / SENSOR_ERR_UNKNOWN_SENSOR"},
+    {"test_id": "T07", "sample_id": "SYNTH-0008", "sensor": "temperature", "timestamp": "01-02-2026 13:00", "value": 45, "threshold": 55, "status": "pending", "expected": "FAULT / SENSOR_ERR_INVALID_TIMESTAMP"}
+  ]
+}
